@@ -1,5 +1,6 @@
 from build_data import built_mol_graph_data_and_save
 import argparse
+import os
 
 parser = argparse.ArgumentParser(description='Build graph data')
 parser.add_argument('--task_name', type=str, help='the task name')
@@ -32,6 +33,9 @@ output_g_smask_for_murcko_emerge_path = '../data/graph_data/' + task + '_smask_f
 output_g_for_fg_path = '../data/graph_data/' + task + '_for_fg.bin'
 output_g_group_for_fg_path = '../data/graph_data/' + task + '_group_for_fg.csv'
 output_g_smask_for_fg_path = '../data/graph_data/' + task + '_smask_for_fg.npy'
+
+# git does not track empty folders, so create the output folder if it is missing
+os.makedirs('../data/graph_data', exist_ok=True)
 
 built_mol_graph_data_and_save(
     task_name=task,
