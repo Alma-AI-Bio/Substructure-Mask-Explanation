@@ -1,3 +1,6 @@
+import os
+os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "max_split_size_mb:128"
+
 from SMEG_model_hyperopt import SMEG_hyperopt
 from maskgnn import set_random_seed
 import argparse

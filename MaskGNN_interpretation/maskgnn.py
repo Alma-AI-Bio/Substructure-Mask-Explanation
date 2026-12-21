@@ -90,7 +90,7 @@ class RGCNLayer(nn.Module):
         self.activation = activation
         self.graph_conv_layer = RelGraphConv(in_feats, out_feats, num_rels=num_rels, regularizer='basis',
                                              num_bases=None, bias=True, activation=activation,
-                                             self_loop=loop, dropout=rgcn_drop_out)
+                                             self_loop=loop, dropout=rgcn_drop_out, low_mem=True)
         self.residual = residual
         if residual:
             self.res_connection = nn.Linear(in_feats, out_feats)
@@ -409,7 +409,8 @@ def run_a_train_epoch(args, model, data_loader, loss_criterion, optimizer):
         loss = (loss_criterion(preds, labels)).mean()
         optimizer.zero_grad()
         loss.backward()
-        total_loss = total_loss + loss * len(smiles)
+        # .item() so the running sum does not keep every batch's autograd graph alive for the whole epoch
+        total_loss = total_loss + loss.item() * len(smiles)
         n_mol = n_mol + len(smiles)
         optimizer.step()
         train_meter.update(preds, labels)
@@ -424,7 +425,7 @@ def run_an_eval_epoch(args, model, data_loader, loss_criterion, out_path, seed=0
     model.eval()
     smiles_list = []
     eval_meter = Meter()
-    g_list = []
+    # g_list = []
     total_loss = 0
     n_mol = 0
     smask_idx_list = []
@@ -449,7 +450,7 @@ def run_an_eval_epoch(args, model, data_loader, loss_criterion, out_path, seed=0
             if out_path is not None:
                 rgcn_bg.ndata['weight'] = weight
                 rgcn_bg.edata['edge'] = rgcn_edge_feats
-                g_list = g_list + dgl.unbatch(rgcn_bg)
+                # g_list = g_list + dgl.unbatch(rgcn_bg)
             eval_meter.update(preds, labels)
             del labels, rgcn_bg, rgcn_edge_feats, rgcn_node_feats
             smiles_list = smiles_list + smiles

@@ -10,6 +10,7 @@ from hyperopt import fmin, tpe, hp, STATUS_OK, Trials
 import pickle as pkl
 import time
 import os
+import gc
 
 
 # fix parameters of model
@@ -25,7 +26,7 @@ def SMEG_hyperopt(times, task_name, max_evals=30, classification=False):
     # model parameter
     args['num_epochs'] = 500
     args['patience'] = 30
-    args['batch_size'] = 256
+    args['batch_size'] = 128
     args['in_feats'] = 40
     args['max_evals'] = max_evals
     args['classification'] = classification
@@ -112,7 +113,12 @@ def SMEG_hyperopt(times, task_name, max_evals=30, classification=False):
                 break
         stopper.load_checkpoint(model)
         val_score = -(run_an_eval_epoch(args, model, val_loader, loss_criterion, out_path=None)[0][0])
-        return {'loss': val_score, 'status': STATUS_OK, 'model': model}
+        # do not return the model: hyperopt keeps every result in `trials`, so all 30 trial
+        # models (with their gradients) would stay on the GPU and run it out of memory later
+        del model, optimizer
+        gc.collect()  # DGL graphs sit in reference cycles; collect them so their GPU memory is released now
+        torch.cuda.empty_cache()
+        return {'loss': val_score, 'status': STATUS_OK}
 
     # hyper parameter optimization
     trials = Trials()
@@ -170,6 +176,10 @@ def SMEG_hyperopt(times, task_name, max_evals=30, classification=False):
                                                 out_path='../prediction/mol/' + args['task_name'] + '_' + pred_name + '_train')
         stop_val_list, _ = run_an_eval_epoch(args, model, val_loader, loss_criterion,
                                               out_path='../prediction/mol/' + args['task_name'] + '_' + pred_name + '_val')
+        # free this run's model and optimizer state before the next run builds its own
+        del model, optimizer
+        gc.collect()  # DGL graphs sit in reference cycles; collect them so their GPU memory is released now
+        torch.cuda.empty_cache()
         result_pd['train_' + str(time_id + 1)] = stop_train_list
         result_pd['val_' + str(time_id + 1)] = stop_val_list
         result_pd['test_' + str(time_id + 1)] = stop_test_list
