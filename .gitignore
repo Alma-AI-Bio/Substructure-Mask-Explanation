@@ -2,3 +2,5 @@ data/graph_data/
 model/
 prediction/*
 !prediction/summary/
+__pycache__/
+.vscode/
