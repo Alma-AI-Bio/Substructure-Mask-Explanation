@@ -9,10 +9,14 @@ from maskgnn import collate_molgraphs, EarlyStopping, run_a_train_epoch, \
 from hyperopt import fmin, tpe, hp, STATUS_OK, Trials
 import pickle as pkl
 import time
+import os
 
 
 # fix parameters of model
 def SMEG_hyperopt(times, task_name, max_evals=30, classification=False):
+    # git does not track empty folders, so create the output folders if they are missing
+    os.makedirs('../model', exist_ok=True)
+    os.makedirs('../prediction/mol', exist_ok=True)
     args = {}
     args['device'] = "cuda"
     args['node_data_field'] = 'node'

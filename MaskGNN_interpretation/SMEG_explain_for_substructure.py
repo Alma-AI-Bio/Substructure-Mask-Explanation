@@ -1,3 +1,5 @@
+import os
+
 import numpy as np
 import build_data
 import pandas as pd
@@ -77,6 +79,8 @@ def SMEG_explain_for_substructure(seed, task_name, rgcn_hidden_feats=[64, 64, 64
     model.to(args['device'])
     stopper.load_checkpoint(model)
     pred_name = '{}_{}_{}'.format(args['task_name'], sub_type, seed + 1)
+    # git does not track empty folders, so create the output folder if it is missing
+    os.makedirs('../prediction/{}'.format(sub_type), exist_ok=True)
     stop_test_list, _ = run_an_eval_epoch(args, model, test_loader, loss_criterion,
                                           out_path='../prediction/{}/{}_test'.format(sub_type, pred_name))
     stop_train_list, _ = run_an_eval_epoch(args, model, train_loader, loss_criterion,

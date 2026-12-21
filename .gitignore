@@ -1,1 +1,4 @@
 data/graph_data/
+model/
+prediction/*
+!prediction/summary/
