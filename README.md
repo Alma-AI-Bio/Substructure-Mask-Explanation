@@ -56,12 +56,15 @@ Given the large size of the codebase, cloning via Git may be interrupted. Altern
 
 ### install env
 
-you can install the env via yaml file
+On Linux, install the env via `environment.yaml` (this creates an env named `dgl071`):
 
 ```
 cd Substructure-Mask-Explanation
-conda env create -f SME.yaml
+conda env create -f environment.yaml
+conda activate dgl071
 ```
+
+`SME.yaml` is a Windows export (its packages are win-64 builds) and cannot be solved on Linux; use it only on Windows.
 
 
 

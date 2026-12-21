@@ -106,6 +106,9 @@ dependencies:
     - conda-pack==0.7.1
     - future==0.18.3
     - hyperopt==0.2.7
+    - ipython==7.31.1
+    - matplotlib==3.5.2
     - py4j==0.10.9.7
+    - seaborn==0.11.2
     - tqdm==4.66.1
 prefix: /home/zhenxingwu/miniconda3/envs/dgl071
