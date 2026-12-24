@@ -101,7 +101,7 @@ python Main.py --task_name ESOL
 ```
 cd /root/Substructure-Mask-Explanation/MaskGNN_interpretation
 python SMEG_explain_for_substructure.py # calculate the prediction of molecules with different substructures masked
-python preciction_summary.py # summary the prediction of molecules with different substructures mask
+python prediction_summary.py # summary the prediction of molecules with different substructures mask
 python attribution_calculate.py # calculate the attribution of different substructures
 ```
 

@@ -3,7 +3,7 @@ import os
 task_list = ['ESOL', 'Mutagenicity', 'hERG', 'Mutagenicity_data_hERG_task']
 sub_type_list = ['mol', 'fg', 'murcko', 'brics', 'brics_emerge', 'murcko_emerge']
 task_list = ['ESOL']
-sub_type_list = ['fg']
+sub_type_list = ['fg', 'mol', 'murcko', 'brics']
 
 for task_name in task_list:
     for sub_type in sub_type_list:
