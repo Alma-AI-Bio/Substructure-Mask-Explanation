@@ -85,6 +85,18 @@ python build_graph_dataset.py --task_name ESOL
 
 After that, the graph datasets will be saved at the */root/Substructure-Mask-Explanation/data/graph_data/*
 
+#### Sync graph datasets through S3 (optional)
+
+The graph datasets are not tracked by git. To build them on one machine and use them on another, copy them through `s3://alma-ai/substructure-mask-explanation/data/graph_data/`. Both machines need the AWS CLI and access to the bucket.
+
+```
+cd /root/Substructure-Mask-Explanation
+./scripts/s3_data.sh push ESOL   # on the machine that built the datasets
+./scripts/s3_data.sh pull ESOL   # on the machine that needs them
+```
+
+Add `--dryrun` to see what would be copied.
+
 ### 2. Develop the molecular property prediction models (RGCN)
 
 Develop the molecular property prediction models based on the following code:
